@@ -536,19 +536,35 @@ export default function PortfolioWorld() {
     <div className="wrap">
       <div className="eyebrow">Merged contributions</div>
       <h2 id="oss-heading" className="section-title">Open Source Contributions</h2>
-      <p className="section-sub">Backend fixes accepted into RQ and Pika, with regression coverage and maintainer review.</p>
+      <p className="section-sub">Seven backend fixes merged upstream into RQ, Pika and psycopg, with regression tests and maintainer review.</p>
       <div className="oss-grid">
         <article className="oss-card">
           <div className="oss-meta">Python / Redis <span>Merged</span></div>
           <h3>RQ</h3>
-          <p>Fixed worker startup crashes when Redis CLIENT INFO replies could not be parsed, using a CLIENT LIST fallback with regression coverage.</p>
-          <a className="xlink" href="https://github.com/rq/rq/pull/2582" target="_blank" rel="noreferrer">View merged pull request #2582 <span aria-hidden="true">↗</span></a>
+          <p>Three merged fixes to the Redis job queue, each with regression coverage: worker startup when CLIENT INFO fails to parse, serializer handling in job groups and results, and ordering of rate-limited jobs.</p>
+          <ul className="oss-prs">
+            <li><a className="xlink" href="https://github.com/rq/rq/pull/2582" target="_blank" rel="noreferrer">#2582 CLIENT INFO parse fallback <span aria-hidden="true">↗</span></a></li>
+            <li><a className="xlink" href="https://github.com/rq/rq/pull/2595" target="_blank" rel="noreferrer">#2595 Configured serializer in groups and results <span aria-hidden="true">↗</span></a></li>
+            <li><a className="xlink" href="https://github.com/rq/rq/pull/2603" target="_blank" rel="noreferrer">#2603 Subsecond enqueue times for rate-limited jobs <span aria-hidden="true">↗</span></a></li>
+          </ul>
         </article>
         <article className="oss-card">
           <div className="oss-meta">Python / RabbitMQ <span>Merged</span></div>
           <h3>Pika</h3>
-          <p>Fixed a connection initialization race that could strip TLS settings from shared parameters, with regression coverage.</p>
-          <a className="xlink" href="https://github.com/pika/pika/pull/1844" target="_blank" rel="noreferrer">View merged pull request #1844 <span aria-hidden="true">↗</span></a>
+          <p>Two merged fixes so connection parameters with TLS settings can be copied without mutating the caller or losing SSL options, with tests.</p>
+          <ul className="oss-prs">
+            <li><a className="xlink" href="https://github.com/pika/pika/pull/1844" target="_blank" rel="noreferrer">#1844 Copy connection parameters without mutation <span aria-hidden="true">↗</span></a></li>
+            <li><a className="xlink" href="https://github.com/pika/pika/pull/1846" target="_blank" rel="noreferrer">#1846 Deep-copyable SSLOptions <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </article>
+        <article className="oss-card">
+          <div className="oss-meta">Python / PostgreSQL <span>Merged</span></div>
+          <h3>psycopg</h3>
+          <p>Two merged fixes to the PostgreSQL driver: JSON decoding with the connection encoding, and pool workers that swallowed cancellation and hung shutdown, with regression tests.</p>
+          <ul className="oss-prs">
+            <li><a className="xlink" href="https://github.com/psycopg/psycopg/pull/1505" target="_blank" rel="noreferrer">#1505 JSON decoding with connection encoding <span aria-hidden="true">↗</span></a></li>
+            <li><a className="xlink" href="https://github.com/psycopg/psycopg/pull/1507" target="_blank" rel="noreferrer">#1507 Do not swallow CancelledError in pool workers <span aria-hidden="true">↗</span></a></li>
+          </ul>
         </article>
       </div>
     </div>
@@ -660,4 +676,4 @@ export default function PortfolioWorld() {
 </footer>
     </>
   );
-        }
+}

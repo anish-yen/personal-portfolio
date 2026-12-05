@@ -9,24 +9,21 @@ test('one accessible open source section', () => {
   assert.match(section, /aria-labelledby="oss-heading"/);
   assert.match(section, /id="oss-heading"/);
 });
-test('RQ points to the accepted upstream fix', () => {
-  assert.match(section, /https:\/\/github.com\/rq\/rq\/pull\/2582/);
-  assert.match(section, /CLIENT INFO/); assert.match(section, /CLIENT LIST/);
+test('all seven merged PRs are linked upstream', () => {
+  for (const [r, n] of [['rq/rq',2582],['rq/rq',2595],['rq/rq',2603],['pika/pika',1844],['pika/pika',1846],['psycopg/psycopg',1505],['psycopg/psycopg',1507]])
+    assert.match(section, new RegExp('https://github.com/' + r + '/pull/' + n + '"'));
+  assert.equal((section.match(/\/pull\/\d+"/g) || []).length, 7);
 });
-test('Pika points to the accepted upstream fix', () => {
-  assert.match(section, /https:\/\/github.com\/pika\/pika\/pull\/1844/);
-  assert.match(section, /TLS settings from shared parameters/);
-});
-test('both contributions state merged and regression coverage', () => {
-  assert.equal((section.match(/<span>Merged<\/span>/g) || []).length, 2);
-  assert.equal((section.match(/regression coverage/g) || []).length, 3);
+test('three project cards, each marked merged', () => {
+  assert.equal((section.match(/<span>Merged<\/span>/g) || []).length, 3);
+  assert.equal((section.match(/className="oss-card"/g) || []).length, 3);
 });
 test('original six animation chapters keep their order', () => {
   const chapters = [...source.matchAll(/<section className="chapter[^\"]*" id="([^\"]+)"/g)].map(m => m[1]);
   assert.deepEqual(chapters, ['hero','work','xp','cred','contact','studio']);
 });
 test('contribution cards cannot trigger project node handlers', () => {
-  assert.equal((section.match(/className="oss-card"/g) || []).length, 2);
+  assert.equal((section.match(/className="oss-card"/g) || []).length, 3);
   assert.doesNotMatch(section, /className="proj/);
   assert.equal((source.match(/data-node="\d+"/g) || []).length, 11);
 });
